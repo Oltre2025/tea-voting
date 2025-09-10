@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE TEA - Pannello Organizzatori</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            --secondary-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-color: #ffd93d;
+            --success-color: #4CAF50;
+            --danger-color: #ff6b6b;
+            --warning-color: #ff9800;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.8);
+            --card-bg: rgba(255,255,255,0.1);
+            --card-border: rgba(255,255,255,0.2);
+            --primary-font: 'Inter', sans-serif;
+            --heading-font: 'Space Grotesk', sans-serif;
+            --border-radius: 20px;
+            --card-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            --button-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--primary-font);
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            padding: 25px 20px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo {
+            font-family: var(--heading-font);
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b6b, var(--accent-color), #6bcf7f);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 4s ease infinite;
+            margin-bottom: 5px;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .mode-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 20px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 15px 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-bg);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .mode-btn:hover::before,
+        .mode-btn.active::before {
+            left: 0;
+        }
+
+        .mode-btn:hover,
+        .mode-btn.active {
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--button-shadow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary-bg);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--secondary-bg);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .status.connected {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: var(--success-color);
+        }
+
+        .url-display {
+            background: rgba(0,255,0,0.1);
+            border: 2px solid rgba(0,255,0,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .url-display h3 {
+            color: var(--success-color);
+            margin-bottom: 15px;
+        }
+
+        .url-display .url {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 8px;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            backdrop-filter: blur(20px);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 215, 61, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 8px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--secondary-bg);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56CCF2 0%, var(--success-color) 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #FF512F 0%, var(--danger-color) 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--warning-color) 100%);
+            color: var(--primary-bg);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--button-shadow);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .question-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .question-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .question-item:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-color);
+        }
+
+        .question-item.active {
+            background: var(--secondary-bg);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .question-item .question-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .question-item .question-info {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--secondary-bg);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin: 25px 0;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--card-border);
+        }
+
+        .timer.warning {
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+
+        .result-bar {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--card-border);
+        }
+
+        .result-fill {
+            background: var(--secondary-bg);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 100px;
+            position: relative;
+        }
+
+        .result-text {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .result-percentage {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .voter-interface {
+            display: none;
+        }
+
+        .template-selector {
+            background: rgba(255,215,0,0.1);
+            border: 2px solid rgba(255,215,0,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .template-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .template-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .template-card.selected {
+            border-color: var(--accent-color);
+            background: rgba(255,215,0,0.1);
+        }
+
+        .template-title {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .template-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .template-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .timer {
+                font-size: 2.8rem;
+                padding: 20px;
+            }
+
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">THE TEA</div>
+        <div class="subtitle">Pannello Organizzatori - Sistema di Votazione</div>
+    </div>
+
+    <!-- Mode Switcher -->
+    <div class="mode-switcher">
+        <div class="mode-btn" id="voterModeBtn" onclick="switchMode('voter')">📱 Anteprima Pubblico</div>
+        <div class="mode-btn active" id="adminModeBtn" onclick="switchMode('admin')">🎛️ Pannello Organizzatore</div>
+    </div>
+
+    <div class="container">
+        <!-- ADMIN INTERFACE -->
+        <div class="admin-interface">
+            <!-- Server Status -->
+            <div class="card">
+                <h2>🌐 Stato App</h2>
+                <div class="status connected">
+                    🟢 App online e pronta per le votazioni
+                </div>
+                
+                <div class="url-display">
+                    <h3>🔗 Indirizzo per il Pubblico</h3>
+                    <div class="url" id="publicUrl">Caricamento...</div>
+                    <p>Il pubblico può accedere a questo indirizzo per votare</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="connectedCount">42</div>
+                        <div class="stat-label">Dispositivi Online</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalVotes">0</div>
+                        <div class="stat-label">Voti Raccolti</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="currentQuestionNum">-</div>
+                        <div class="stat-label">Domanda Attiva</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="timeLeft">-</div>
+                        <div class="stat-label">Secondi Rimasti</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template Selector -->
+            <div class="template-selector">
+                <h3 style="color: var(--accent-color); margin-bottom: 15px;">📋 Seleziona Template Questionario</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 15px;">Scegli un questionario preconfigurato per diverse situazioni</p>
+                
+                <div class="template-grid" id="templateGrid">
+                    <!-- Templates will be populated by JavaScript -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="loadSelectedTemplate()">📥 Carica Template Selezionato</button>
+                </div>
+            </div>
+
+            <!-- Questionnaire Builder -->
+            <div class="admin-grid">
+                <div class="card">
+                    <h3>📝 Editor Questionario</h3>
+                    
+                    <div class="form-group">
+                        <label for="questionInput">Domanda</label>
+                        <input type="text" id="questionInput" class="form-control" 
+                               placeholder="Inserisci la tua domanda...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timerInput">Timer (secondi)</label>
+                        <input type="number" id="timerInput" class="form-control" 
+                               value="30" min="10" max="60">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Opzioni di Risposta</label>
+                        <div id="optionsContainer">
+                            <input type="text" class="form-control option-input" placeholder="Opzione 1" style="margin-bottom: 10px;">
+                            <input type="text" class="form-control option-input" placeholder="Opzione 2" style="margin-bottom: 10px;">
+                            <input type="text" class="form-control option-input" placeholder="Opzione 3" style="margin-bottom: 10px;">
+                        </div>
+                        <button class="btn btn-success" onclick="addOption()">➕ Aggiungi Opzione</button>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="addQuestion()">📤 Aggiungi al Questionario</button>
+                    
+                    <div class="question-list" id="questionList">
+                        <p style="text-align: center; color: var(--text-secondary);">
+                            Nessuna domanda aggiunta al questionario
+                        </p>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn btn-warning" onclick="loadQuestionnaire()">📋 Attiva Questionario</button>
+                        <button class="btn btn-success" onclick="saveTemplate()">💾 Salva Template</button>
+                    </div>
+                </div>
+
+                <!-- Live Control -->
+                <div class="card">
+                    <h3>🎛️ Controllo Live</h3>
+                    
+                    <div id="questionDisplay">
+                        <h4 id="loadedQuestion">Carica un questionario per iniziare</h4>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="adminProgressBar" style="width: 0%"></div>
+                        </div>
+                        <p id="progressText">Questionario non caricato</p>
+                        <div class="timer" id="adminTimer">--</div>
+                    </div>
+
+                    <div style="text-align: center; margin: 25px 0;">
+                        <button class="btn btn-success" onclick="startVoting()" id="startBtn">
+                            ▶️ Avvia Votazione
+                        </button>
+                        <button class="btn btn-warning" onclick="pauseVoting()" id="pauseBtn" style="display: none;">
+                            ⏸️ Pausa
+                        </button>
+                        <button class="btn btn-primary" onclick="showResults()" id="showResultsBtn" style="display: none;">
+                            📊 Mostra Risultati
+                        </button>
+                        <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn" style="display: none;">
+                            ➡️ Prossima Domanda
+                        </button>
+                        <button class="btn btn-danger" onclick="stopVoting()" id="stopBtn" style="display: none;">
+                            ⏹️ Stop
+                        </button>
+                    </div>
+
+                    <div id="liveResults">
+                        <h4>📊 Risultati Live</h4>
+                        <div id="resultsContainer">
+                            <p style="text-align: center; color: var(--text-secondary);">
+                                Avvia una votazione per vedere i risultati
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Results -->
+            <div class="card">
+                <h3>📊 Gestione Risultati</h3>
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="exportResults()">📁 Esporta CSV Completo</button>
+                    <button class="btn btn-warning" onclick="resetData()">🔄 Reset Dati</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VOTER PREVIEW -->
+        <div class="voter-interface">
+            <div class="card">
+                <h3 style="text-align: center; color: var(--accent-color);">📱 Anteprima - Quello che vede il pubblico</h3>
+                <div style="background: rgba(255,193,7,0.1); border: 1px solid rgba(255,193,7,0.3); padding: 15px; border-radius: 10px; margin: 20px 0;">
+                    <p style="text-align: center; color: var(--warning-color);">
+                        ⚠️ Questa è solo un'anteprima. Il pubblico usa il link separato.
+                    </p>
+                </div>
+                
+                <div id="previewContent" style="text-align: center; padding: 40px;">
+                    <h2>🎭 Partecipa alla Votazione</h2>
+                    <p style="margin: 20px 0;">In attesa della prossima votazione...</p>
+                    <div style="background: var(--card-bg); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                        <p><strong>Status:</strong> In attesa del questionario</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State
+        let currentMode = 'admin';
+        let votingActive = false;
+        let showingResults = false;
+        let questionnaire = [];
+        let currentQuestionIndex = 0;
+        let allResults = {};
+        let connectedDevices = 42;
+        let timerInterval = null;
+        let remainingTime = 0;
+        let isPaused = false;
+        let selectedTemplate = 'teatrale';
+
+        // Template definitions
+        const templates = {
+            teatrale: {
+                name: "Spettacolo Teatrale",
+                description: "Questionario per spettacoli su temi sociali",
+                questionnaire: [
+                    {
+                        id: 1,
+                        text: "Quanto ti è piaciuta l'apertura dello spettacolo?",
+                        timer: 30,
+                        options: ["Molto", "Abbastanza", "Poco", "Per niente"]
+                    },
+                    {
+                        id: 2,
+                        text: "Ti riconosci nelle storie raccontate?",
+                        timer: 25,
+                        options: ["Completamente", "In parte", "Poco", "Per niente"]
+                    },
+                    {
+                        id: 3,
+                        text: "Quale tema ti ha colpito di più?",
+                        timer: 35,
+                        options: ["La ricerca di identità", "L'importanza dell'aiuto", "Le conseguenze delle scelte", "La forza delle storie vere"]
+                    },
+                    {
+                        id: 4,
+                        text: "Come valuti l'approccio dello spettacolo?",
+                        timer: 30,
+                        options: ["Diretto e onesto", "Coinvolgente", "Educativo", "Troppo crudo", "Giusto equilibrio"]
+                    },
+                    {
+                        id: 5,
+                        text: "Consiglieresti questo spettacolo?",
+                        timer: 20,
+                        options: ["Assolutamente sì", "Sì, con riserve", "Forse", "No"]
+                    }
+                ]
+            },
+            bullismo: {
+                name: "Bullismo e Cyberbullismo",
+                description: "Questionario specifico per interventi su bullismo",
+                questionnaire: [
+                    {
+                        id: 1,
+                        text: "Hai mai assistito a episodi di bullismo?",
+                        timer: 25,
+                        options: ["Spesso", "Qualche volta", "Raramente", "Mai"]
+                    },
+                    {
+                        id: 2,
+                        text: "Come ti comporti se vedi un atto di bullismo?",
+                        timer: 30,
+                        options: ["Intervengo subito", "Chiedo aiuto a un adulto", "Non so cosa fare", "Preferisco non coinvolgermi"]
+                    },
+                    {
+                        id: 3,
+                        text: "Secondo te, cosa spinge una persona a fare bullismo?",
+                        timer: 35,
+                        options: ["Insicurezza", "Voglia di sentirsi superiore", "Imitazione", "Non lo so"]
+                    },
+                    {
+                        id: 4,
+                        text: "Quanto è importante parlarne con i genitori?",
+                        timer: 25,
+                        options: ["Molto importante", "Abbastanza importante", "Poco importante", "Non importante"]
+                    }
+                ]
+            },
+            dipendenze: {
+                name: "Dipendenze e Sostanze",
+                description: "Per interventi su alcol, droghe e dipendenze",
+                questionnaire: [
+                    {
+                        id: 1,
+                        text: "Pensi che sia facile dire 'no' alle pressioni del gruppo?",
+                        timer: 30,
+                        options: ["Molto facile", "Abbastanza facile", "Difficile", "Molto difficile"]
+                    },
+                    {
+                        id: 2,
+                        text: "Cosa ti aiuterebbe di più a resistere alle tentazioni?",
+                        timer: 35,
+                        options: ["Sostegno degli amici", "Informazioni sui rischi", "Alternative divertenti", "Forza di volontà"]
+                    },
+                    {
+                        id: 3,
+                        text: "Quanto sono importanti le testimonianze dirette?",
+                        timer: 25,
+                        options: ["Molto importanti", "Abbastanza importanti", "Poco importanti", "Non importanti"]
+                    },
+                    {
+                        id: 4,
+                        text: "Ti senti sufficientemente informato sui rischi?",
+                        timer: 25,
+                        options: ["Molto informato", "Abbastanza informato", "Poco informato", "Per niente informato"]
+                    }
+                ]
+            },
+            generale: {
+                name: "Educazione Generale",
+                description: "Questionario generico per eventi educativi",
+                questionnaire: [
+                    {
+                        id: 1,
+                        text: "Come valuti questo incontro?",
+                        timer: 25,
+                        options: ["Ottimo", "Buono", "Sufficiente", "Scarso"]
+                    },
+                    {
+                        id: 2,
+                        text: "Gli argomenti trattati sono stati chiari?",
+                        timer: 25,
+                        options: ["Molto chiari", "Abbastanza chiari", "Poco chiari", "Confusi"]
+                    },
+                    {
+                        id: 3,
+                        text: "Ti è piaciuto il metodo di presentazione?",
+                        timer: 30,
+                        options: ["Molto", "Abbastanza", "Poco", "Per niente"]
+                    },
+                    {
+                        id: 4,
+                        text: "Consiglieresti questo tipo di incontro?",
+                        timer: 20,
+                        options: ["Certamente", "Probabilmente", "Forse", "No"]
+                    }
+                ]
+            }
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePublicUrl();
+            loadTemplateSelector();
+            setInterval(simulateConnections, 3000);
+        });
+
+        // Display public URL
+        function updatePublicUrl() {
+            const currentUrl = window.location.href.replace('/admin.html', '/');
+            document.getElementById('publicUrl').textContent = currentUrl;
+        }
+
+        // Template Management
+        function loadTemplateSelector() {
+            const container = document.getElementById('templateGrid');
+            let html = '';
+            
+            Object.entries(templates).forEach(([key, template]) => {
+                const isSelected = key === selectedTemplate ? 'selected' : '';
+                html += `
+                    <div class="template-card ${isSelected}" onclick="selectTemplate('${key}')">
+                        <div class="template-title">${template.name}</div>
+                        <div class="template-description">${template.description}</div>
+                        <div class="template-meta">${template.questionnaire.length} domande</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function selectTemplate(templateKey) {
+            selectedTemplate = templateKey;
+            loadTemplateSelector(); // Refresh visual selection
+        }
+
+        function loadSelectedTemplate() {
+            if (!templates[selectedTemplate]) {
+                alert('⚠️ Template non trovato!');
+                return;
+            }
+            
+            questionnaire = templates[selectedTemplate].questionnaire.map(q => ({...q}));
+            updateQuestionList();
+            alert(`✅ Template "${templates[selectedTemplate].name}" caricato con successo! (${questionnaire.length} domande)`);
+        }
+
+        // Mode switching for preview
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById('voterModeBtn').classList.toggle('active', mode === 'voter');
+            document.getElementById('adminModeBtn').classList.toggle('active', mode === 'admin');
+            
+            document.querySelector('.admin-interface').style.display = mode === 'admin' ? 'block' : 'none';
+            document.querySelector('.voter-interface').style.display = mode === 'voter' ? 'block' : 'none';
+        }
+
+        // Questionnaire Management
+        function addOption() {
+            const container = document.getElementById('optionsContainer');
+            const optionCount = container.children.length;
+            
+            if (optionCount < 10) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'form-control option-input';
+                input.placeholder = `Opzione ${optionCount + 1}`;
+                input.style.marginBottom = '10px';
+                container.appendChild(input);
+            } else {
+                alert('⚠️ Massimo 10 opzioni per domanda!');
+            }
+        }
+
+        function addQuestion() {
+            const questionText = document.getElementById('questionInput').value.trim();
+            const timer = parseInt(document.getElementById('timerInput').value);
+            const options = [];
+            
+            document.querySelectorAll('.option-input').forEach(input => {
+                if (input.value.trim()) {
+                    options.push(input.value.trim());
+                }
+            });
+            
+            if (!questionText) {
+                alert('⚠️ Inserisci il testo della domanda!');
+                return;
+            }
+            
+            if (options.length < 2) {
+                alert('⚠️ Inserisci almeno 2 opzioni!');
+                return;
+            }
+            
+            const question = {
+                id: Date.now(),
+                text: questionText,
+                timer: timer,
+                options: options
+            };
+            
+            questionnaire.push(question);
+            
+            // Clear form
+            document.getElementById('questionInput').value = '';
+            document.getElementById('timerInput').value = '30';
+            document.getElementById('optionsContainer').innerHTML = `
+                <input type="text" class="form-control option-input" placeholder="Opzione 1" style="margin-bottom: 10px;">
+                <input type="text" class="form-control option-input" placeholder="Opzione 2" style="margin-bottom: 10px;">
+                <input type="text" class="form-control option-input" placeholder="Opzione 3" style="margin-bottom: 10px;">
+            `;
+            
+            updateQuestionList();
+            alert(`✅ Domanda aggiunta! (${questionnaire.length} domande nel questionario)`);
+        }
+
+        function updateQuestionList() {
+            const container = document.getElementById('questionList');
+            
+            if (questionnaire.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">Nessuna domanda aggiunta al questionario</p>';
+                return;
+            }
+            
+            let html = '';
+            questionnaire.forEach((question, index) => {
+                html += `
+                    <div class="question-item ${index === currentQuestionIndex ? 'active' : ''}" onclick="selectQuestion(${index})">
+                        <div class="question-title">${index + 1}. ${question.text}</div>
+                        <div class="question-info">${question.options.length} opzioni • ${question.timer}s timer</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function selectQuestion(index) {
+            currentQuestionIndex = index;
+            updateQuestionList();
+        }
+
+        function loadQuestionnaire() {
+            if (questionnaire.length === 0) {
+                alert('⚠️ Aggiungi almeno una domanda al questionario o carica un template!');
+                return;
+            }
+            
+            currentQuestionIndex = 0;
+            allResults = {};
+            showingResults = false;
+            
+            // Initialize results for all questions
+            questionnaire.forEach((question, qIndex) => {
+                allResults[qIndex] = {};
+                question.options.forEach(option => {
+                    allResults[qIndex][option] = 0;
+                });
+            });
+            
+            updateAdminInterface();
+            saveAppState();
+            alert(`✅ Questionario attivato con successo! (${questionnaire.length} domande)`);
+        }
+
+        // Voting Control
+        function startVoting() {
+            if (questionnaire.length === 0) {
+                alert('⚠️ Attiva prima un questionario!');
+                return;
+            }
+            
+            votingActive = true;
+            showingResults = false;
+            currentQuestionIndex = 0;
+            remainingTime = questionnaire[0].timer;
+            
+            // Update UI
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('pauseBtn').style.display = 'inline-block';
+            document.getElementById('showResultsBtn').style.display = 'inline-block';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'inline-block';
+            
+            // Start timer
+            startTimer();
+            updateAdminInterface();
+            saveAppState();
+            
+            // Simulate incoming votes
+            simulateVotes();
+        }
+
+        function pauseVoting() {
+            isPaused = !isPaused;
+            const btn = document.getElementById('pauseBtn');
+            btn.textContent = isPaused ? '▶️ Riprendi' : '⏸️ Pausa';
+            saveAppState();
+        }
+
+        function showResults() {
+            showingResults = true;
+            votingActive = false;
+            clearInterval(timerInterval);
+            
+            // Update UI
+            document.getElementById('showResultsBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('pauseBtn').style.display = 'none';
+            
+            // Collect votes from localStorage
+            collectVotesFromPublic();
+            updateAdminInterface();
+            saveAppState();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questionnaire.length - 1) {
+                currentQuestionIndex++;
+                remainingTime = questionnaire[currentQuestionIndex].timer;
+                votingActive = true;
+                showingResults = false;
+                
+                // Update UI
+                document.getElementById('pauseBtn').style.display = 'inline-block';
+                document.getElementById('showResultsBtn').style.display = 'inline-block';
+                document.getElementById('nextBtn').style.display = 'none';
+                
+                startTimer();
+                updateAdminInterface();
+                saveAppState();
+                simulateVotes();
+            } else {
+                stopVoting();
+            }
+        }
+
+        function stopVoting() {
+            if (confirm('Terminare il questionario?')) {
+                votingActive = false;
+                showingResults = false;
+                isPaused = false;
+                clearInterval(timerInterval);
+                
+                document.getElementById('startBtn').style.display = 'inline-block';
+                document.getElementById('pauseBtn').style.display = 'none';
+                document.getElementById('showResultsBtn').style.display = 'none';
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('stopBtn').style.display = 'none';
+                document.getElementById('pauseBtn').textContent = '⏸️ Pausa';
+                
+                updateAdminInterface();
+                saveAppState();
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused && remainingTime > 0 && votingActive && !showingResults) {
+                    remainingTime--;
+                    updateTimerDisplay();
+                    updateStats();
+                    saveAppState();
+                    
+                    if (remainingTime === 0) {
+                        // Timer ended, show results automatically
+                        showResults();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timer = document.getElementById('adminTimer');
+            if (timer) {
+                timer.textContent = remainingTime;
+                timer.className = remainingTime <= 10 ? 'timer warning' : 'timer';
+            }
+        }
+
+        // State management for synchronization
+        function saveAppState() {
+            const state = {
+                votingActive: votingActive,
+                showingResults: showingResults,
+                questionnaire: questionnaire,
+                currentQuestionIndex: currentQuestionIndex,
+                remainingTime: remainingTime,
+                currentResults: allResults[currentQuestionIndex] || {}
+            };
+            
+            try {
+                localStorage.setItem('teaVotingState', JSON.stringify(state));
+            } catch (e) {
+                console.log('Could not save state to localStorage');
+            }
+        }
+
+        function collectVotesFromPublic() {
+            // Simulate collecting votes (in real implementation, this would collect from all connected devices)
+            try {
+                const voterData = localStorage.getItem('teaVoterData');
+                if (voterData) {
+                    const data = JSON.parse(voterData);
+                    if (data.votes && data.votes[currentQuestionIndex]) {
+                        const vote = data.votes[currentQuestionIndex];
+                        if (allResults[currentQuestionIndex] && allResults[currentQuestionIndex].hasOwnProperty(vote)) {
+                            allResults[currentQuestionIndex][vote]++;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.log('Could not collect votes from localStorage');
+            }
+        }
+
+        function updateAdminInterface() {
+            updateLiveResults();
+            
+            if (questionnaire.length > 0) {
+                const currentQuestion = questionnaire[currentQuestionIndex] || questionnaire[0];
+                document.getElementById('loadedQuestion').textContent = currentQuestion.text;
+                document.getElementById('adminTimer').textContent = remainingTime || currentQuestion.timer;
+                
+                const progress = questionnaire.length > 0 ? ((currentQuestionIndex + 1) / questionnaire.length) * 100 : 0;
+                document.getElementById('adminProgressBar').style.width = `${progress}%`;
+                document.getElementById('progressText').textContent = 
+                    `Domanda ${currentQuestionIndex + 1} di ${questionnaire.length}`;
+            }
+            
+            updateStats();
+        }
+
+        function updateLiveResults() {
+            const container = document.getElementById('resultsContainer');
+            if (!container || questionnaire.length === 0) return;
+            
+            const currentQuestion = questionnaire[currentQuestionIndex] || questionnaire[0];
+            const results = allResults[currentQuestionIndex] || {};
+            const totalVotes = Object.values(results).reduce((a, b) => a + b, 0);
+            
+            if (totalVotes === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">Nessun voto ancora ricevuto</p>';
+                return;
+            }
+            
+            let html = `<h4 style="margin-bottom: 20px; color: var(--accent-color);">📊 ${currentQuestion.text}</h4>`;
+            
+            Object.entries(results).forEach(([option, votes]) => {
+                const percentage = Math.round((votes / totalVotes) * 100);
+                html += `
+                    <div class="result-bar">
+                        <div class="result-fill" style="width: ${percentage}%">
+                            <span class="result-text">${option}: ${votes} voti</span>
+                            <span class="result-percentage">${percentage}%</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `<p style="text-align: center; margin-top: 20px; color: var(--accent-color); font-weight: 600;">
+                        👥 Totale votanti: ${totalVotes}
+                    </p>`;
+            
+            container.innerHTML = html;
+        }
+
+        function updateStats() {
+            const totalVotes = Object.values(allResults).reduce((acc, questionResults) => {
+                return acc + Object.values(questionResults).reduce((a, b) => a + b, 0);
+            }, 0);
+            
+            const elements = {
+                connectedCount: connectedDevices,
+                totalVotes: totalVotes,
+                currentQuestionNum: questionnaire.length > 0 ? `${currentQuestionIndex + 1}/${questionnaire.length}` : '-',
+                timeLeft: votingActive && !showingResults ? remainingTime : '-'
+            };
+            
+            Object.entries(elements).forEach(([id, value]) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = value;
+                }
+            });
+        }
+
+        function simulateConnections() {
+            if (Math.random() < 0.4) {
+                const change = Math.random() < 0.6 ? 1 : -1;
+                connectedDevices = Math.max(20, Math.min(100, connectedDevices + change));
+                updateStats();
+            }
+        }
+
+        function simulateVotes() {
+            if (!votingActive || questionnaire.length === 0 || showingResults) return;
+            
+            const interval = setInterval(() => {
+                if (!votingActive || currentQuestionIndex >= questionnaire.length || showingResults) {
+                    clearInterval(interval);
+                    return;
+                }
+                
+                const currentQuestion = questionnaire[currentQuestionIndex];
+                const randomOption = currentQuestion.options[Math.floor(Math.random() * currentQuestion.options.length)];
+                allResults[currentQuestionIndex][randomOption]++;
+                
+                updateLiveResults();
+                updateStats();
+                saveAppState();
+                
+            }, Math.random() * 3000 + 1000);
+        }
+
+        // Export and Data Management
+        function exportResults() {
+            if (questionnaire.length === 0 || Object.keys(allResults).length === 0) {
+                alert('⚠️ Nessun risultato da esportare!');
+                return;
+            }
+            
+            let csvContent = `Questionario THE TEA - Senza filtri\n`;
+            csvContent += `Template: ${templates[selectedTemplate] ? templates[selectedTemplate].name : 'Personalizzato'}\n`;
+            csvContent += `Data: ${new Date().toLocaleString()}\n`;
+            csvContent += `Totale domande: ${questionnaire.length}\n\n`;
+            
+            questionnaire.forEach((question, qIndex) => {
+                csvContent += `DOMANDA ${qIndex + 1}: "${question.text}"\n`;
+                csvContent += `Timer: ${question.timer} secondi\n`;
+                csvContent += `Opzione,Voti,Percentuale\n`;
+                
+                const questionResults = allResults[qIndex] || {};
+                const totalVotes = Object.values(questionResults).reduce((a, b) => a + b, 0);
+                
+                Object.entries(questionResults).forEach(([option, votes]) => {
+                    const percentage = totalVotes > 0 ? ((votes / totalVotes) * 100).toFixed(1) : 0;
+                    csvContent += `"${option}",${votes},${percentage}%\n`;
+                });
+                
+                csvContent += `Totale voti domanda,${totalVotes},100%\n\n`;
+            });
+            
+            const grandTotal = Object.values(allResults).reduce((acc, questionResults) => {
+                return acc + Object.values(questionResults).reduce((a, b) => a + b, 0);
+            }, 0);
+            
+            csvContent += `STATISTICHE GENERALI\n`;
+            csvContent += `Totale voti raccolti,${grandTotal}\n`;
+            csvContent += `Media voti per domanda,${(grandTotal / questionnaire.length).toFixed(1)}\n`;
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `TEA_questionario_${selectedTemplate}_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function resetData() {
+            if (confirm('Sei sicuro di voler cancellare tutti i dati del questionario?')) {
+                questionnaire = [];
+                allResults = {};
+                currentQuestionIndex = 0;
+                votingActive = false;
+                showingResults = false;
+                clearInterval(timerInterval);
+                
+                updateQuestionList();
+                document.getElementById('loadedQuestion').textContent = 'Carica un questionario per iniziare';
+                document.getElementById('adminTimer').textContent = '--';
+                document.getElementById('adminProgressBar').style.width = '0%';
+                document.getElementById('progressText').textContent = 'Questionario non caricato';
+                document.getElementById('startBtn').style.display = 'inline-block';
+                document.getElementById('pauseBtn').style.display = 'none';
+                document.getElementById('showResultsBtn').style.display = 'none';
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('stopBtn').style.display = 'none';
+                
+                updateAdminInterface();
+                saveAppState();
+                
+                // Clear localStorage
+                try {
+                    localStorage.removeItem('teaVotingState');
+                    localStorage.removeItem('teaVoterData');
+                } catch (e) {
+                    console.log('Could not clear localStorage');
+                }
+                
+                alert('🔄 Tutti i dati cancellati con successo!');
+            }
+        }
+
+        function saveTemplate() {
+            if (questionnaire.length === 0) {
+                alert('⚠️ Aggiungi domande al questionario prima di salvare!');
+                return;
+            }
+            
+            const template = {
+                name: "THE TEA - Questionario Personalizzato",
+                questionnaire: questionnaire,
+                created: new Date().toLocaleString(),
+                totalQuestions: questionnaire.length
+            };
+            
+            const jsonData = JSON.stringify(template, null, 2);
+            const blob = new Blob([jsonData], { type: 'application/json' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `TEA_template_${questionnaire.length}domande.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            alert(`💾 Template salvato con successo!\n(${questionnaire.length} domande)`);
+        }
+    </script>
+</body>
+</html>
